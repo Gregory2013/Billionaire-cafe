@@ -1,4 +1,4 @@
-import { $, $$, icon, hydrateIcons, escapeHTML, initials, stampGrid, state, saveState, memberById, showToast, SESSION_KEY } from './shared.js';
+import { $, $$, icon, hydrateIcons, escapeHTML, initials, stampGrid, state, saveState, memberById, showToast, SESSION_KEY, ADMIN_API_BASE, ADMIN_PAGE_PATH } from './shared.js';
 
 const ADMIN_EMAIL = 'Evans.siagian67@gmail.com';
 let currentUser = loadCurrentUser();
@@ -103,7 +103,7 @@ function renderCustomer() {
 async function signInAdmin(email, password) {
   let response;
   try {
-    response = await fetch('/api/admin/login', {
+    response = await fetch(`${ADMIN_API_BASE}/admin/login`, {
       method: 'POST',
       credentials: 'same-origin',
       headers: { 'Content-Type': 'application/json' },
@@ -119,7 +119,7 @@ async function signInAdmin(email, password) {
     $('#authError').hidden = false;
     return;
   }
-  window.location.assign('/admin.html');
+  window.location.assign(ADMIN_PAGE_PATH);
 }
 
 async function signIn(form) {

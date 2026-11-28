@@ -32,6 +32,7 @@ function protectDevelopmentAdmin() {
 }
 
 export default defineConfig({
+  base: './',
   plugins: [protectDevelopmentAdmin()],
   build: {
     rollupOptions: {

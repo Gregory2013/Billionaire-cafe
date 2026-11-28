@@ -1,4 +1,4 @@
-import { $, icon, hydrateIcons, escapeHTML, initials, stampGrid, state, saveState, memberById, showToast } from './shared.js';
+import { $, icon, hydrateIcons, escapeHTML, initials, stampGrid, state, saveState, memberById, showToast, ADMIN_API_BASE } from './shared.js';
 
 let currentUser = null;
 
@@ -52,7 +52,7 @@ function restartCard(memberId) {
 
 async function signOut() {
   try {
-    await fetch('/api/admin/logout', { method: 'POST', credentials: 'same-origin' });
+    await fetch(`${ADMIN_API_BASE}/admin/logout`, { method: 'POST', credentials: 'same-origin' });
   } finally {
     window.location.assign('/#admin');
   }
@@ -78,7 +78,7 @@ function bindEvents() {
 async function initialize() {
   let response;
   try {
-    response = await fetch('/api/admin/session', { credentials: 'same-origin', cache: 'no-store' });
+    response = await fetch(`${ADMIN_API_BASE}/admin/session`, { credentials: 'same-origin', cache: 'no-store' });
   } catch {
     window.location.replace('/#admin');
     return;

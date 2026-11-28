@@ -1,5 +1,8 @@
 node_modules/
 dist/
+site-dist/
+dev/function-bundle.mjs
+*.qoder.site
 .env
 .env.*
 !.env.example

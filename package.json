@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "node scripts/dev.js",
     "build": "vite build",
+    "build:site": "VITE_ADMIN_API_BASE=/functions/v1/app VITE_ADMIN_PAGE_PATH=/functions/v1/app/admin vite build --outDir site-dist/static --emptyOutDir && node scripts/build-site.mjs",
     "start": "node server/index.js",
     "preview": "node server/index.js"
   },
