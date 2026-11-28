@@ -53,7 +53,7 @@ function restartCard(memberId) {
 
 async function signOut() {
   if (isGitHubPages) {
-    window.location.assign('./#admin');
+    window.location.assign('./#card');
     return;
   }
   try {
@@ -87,6 +87,7 @@ async function initialize() {
     $('#adminAvatar').textContent = 'LA';
     $('#localAdminNotice').hidden = false;
     $('#adminSignOutButton span:last-child').textContent = 'Back to site';
+    $('#adminSignOutButton').setAttribute('aria-label', 'Back to site');
   } else {
     let response;
     try {
