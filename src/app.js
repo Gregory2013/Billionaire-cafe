@@ -201,11 +201,7 @@ function signOut() {
 function bindEvents() {
   document.addEventListener('click', event => {
     const roleButton = event.target.closest('[data-auth-role]');
-    if (roleButton) {
-      authRole = roleButton.dataset.authRole;
-      authMode = 'signin';
-      renderAuth();
-    }
+    if (roleButton) showAuth(roleButton.dataset.authRole);
     if (event.target.closest('#customerSignOutButton')) signOut();
   });
 
