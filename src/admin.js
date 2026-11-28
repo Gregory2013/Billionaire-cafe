@@ -1,5 +1,6 @@
 import { $, icon, hydrateIcons, escapeHTML, initials, stampGrid, state, saveState, memberById, showToast, ADMIN_API_BASE } from './shared.js';
 
+const isGitHubPages = window.location.hostname.endsWith('github.io');
 let currentUser = null;
 
 function renderMemberList() {
@@ -51,6 +52,10 @@ function restartCard(memberId) {
 }
 
 async function signOut() {
+  if (isGitHubPages) {
+    window.location.assign('./#admin');
+    return;
+  }
   try {
     await fetch(`${ADMIN_API_BASE}/admin/logout`, { method: 'POST', credentials: 'same-origin' });
   } finally {
@@ -76,21 +81,29 @@ function bindEvents() {
 }
 
 async function initialize() {
-  let response;
-  try {
-    response = await fetch(`${ADMIN_API_BASE}/admin/session`, { credentials: 'same-origin', cache: 'no-store' });
-  } catch {
-    window.location.replace('/#admin');
-    return;
+  if (isGitHubPages) {
+    currentUser = { name: 'Local Administrator' };
+    $('#adminName').textContent = currentUser.name;
+    $('#adminAvatar').textContent = 'LA';
+    $('#localAdminNotice').hidden = false;
+    $('#adminSignOutButton span:last-child').textContent = 'Back to site';
+  } else {
+    let response;
+    try {
+      response = await fetch(`${ADMIN_API_BASE}/admin/session`, { credentials: 'same-origin', cache: 'no-store' });
+    } catch {
+      window.location.replace('/#admin');
+      return;
+    }
+    if (!response.ok) {
+      window.location.replace('/#admin');
+      return;
+    }
+    const data = await response.json();
+    currentUser = data.user;
+    $('#adminName').textContent = currentUser.name;
+    $('#adminAvatar').textContent = initials(currentUser.name);
   }
-  if (!response.ok) {
-    window.location.replace('/#admin');
-    return;
-  }
-  const data = await response.json();
-  currentUser = data.user;
-  $('#adminName').textContent = currentUser.name;
-  $('#adminAvatar').textContent = initials(currentUser.name);
   bindEvents();
   hydrateIcons();
   saveState();

@@ -1,6 +1,7 @@
 import { $, $$, icon, hydrateIcons, escapeHTML, initials, stampGrid, state, saveState, memberById, showToast, SESSION_KEY, ADMIN_API_BASE, ADMIN_PAGE_PATH } from './shared.js';
 
 const ADMIN_EMAIL = 'Evans.siagian67@gmail.com';
+const isGitHubPages = window.location.hostname.endsWith('github.io');
 let currentUser = loadCurrentUser();
 let authRole = 'customer';
 let authMode = 'signin';
@@ -59,6 +60,10 @@ function renderAuth() {
 }
 
 function showAuth(role = 'customer') {
+  if (role === 'admin' && isGitHubPages) {
+    window.location.assign(ADMIN_PAGE_PATH);
+    return;
+  }
   authRole = role;
   authMode = 'signin';
   showSurface('auth');
@@ -101,6 +106,10 @@ function renderCustomer() {
 }
 
 async function signInAdmin(email, password) {
+  if (isGitHubPages) {
+    window.location.assign(ADMIN_PAGE_PATH);
+    return;
+  }
   let response;
   try {
     response = await fetch(`${ADMIN_API_BASE}/admin/login`, {

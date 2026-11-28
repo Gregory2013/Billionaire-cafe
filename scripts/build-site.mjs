@@ -21,6 +21,7 @@ await cp(staticDir, webDir, {
 
 const adminHtml = (await readFile(path.join(staticDir, 'admin.html'), 'utf8'))
   .replaceAll('./assets/', '/assets/')
+  .replace('href="./"', 'href="/"')
   .replace('src="/assets/admin.js"', 'src="/functions/v1/app/admin.js"');
 const adminScript = (await readFile(path.join(staticDir, 'assets', 'admin.js'), 'utf8'))
   .replace(/(from\s*["'])\.\//g, '$1/assets/');
