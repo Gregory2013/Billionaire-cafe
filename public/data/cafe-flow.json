@@ -1,0 +1,199 @@
+{
+  "version": "32.7.9",
+  "pages": [
+    {
+      "id": "fcPAGL1t8ZRyTugP75oD",
+      "name": "Page-1",
+      "cells": [
+        {
+          "id": "1",
+          "type": "layer"
+        },
+        {
+          "id": "Pr4tgw-qrJNOgp22vXvw-1",
+          "type": "node",
+          "parent": "1",
+          "label": "ALUR 1 Pembelian",
+          "html": "<b><font style=\"font-size: 17px;\">ALUR 1 Pembelian</font></b>"
+        },
+        {
+          "id": "Pr4tgw-qrJNOgp22vXvw-2",
+          "type": "node",
+          "parent": "1",
+          "label": "Pembeli"
+        },
+        {
+          "id": "Pr4tgw-qrJNOgp22vXvw-6",
+          "type": "edge",
+          "parent": "1",
+          "source": "Pr4tgw-qrJNOgp22vXvw-3",
+          "target": "Pr4tgw-qrJNOgp22vXvw-5"
+        },
+        {
+          "id": "Pr4tgw-qrJNOgp22vXvw-3",
+          "type": "node",
+          "parent": "1",
+          "label": "Melakukan Registrasi di aplikasi"
+        },
+        {
+          "id": "Pr4tgw-qrJNOgp22vXvw-4",
+          "type": "edge",
+          "parent": "1",
+          "source": "Pr4tgw-qrJNOgp22vXvw-2",
+          "target": "Pr4tgw-qrJNOgp22vXvw-3"
+        },
+        {
+          "id": "Pr4tgw-qrJNOgp22vXvw-11",
+          "type": "edge",
+          "parent": "1",
+          "source": "Pr4tgw-qrJNOgp22vXvw-5",
+          "target": "Pr4tgw-qrJNOgp22vXvw-10"
+        },
+        {
+          "id": "Pr4tgw-qrJNOgp22vXvw-5",
+          "type": "node",
+          "parent": "1",
+          "label": "Pesan Coffee"
+        },
+        {
+          "id": "Pr4tgw-qrJNOgp22vXvw-12",
+          "type": "edge",
+          "parent": "1",
+          "source": "Pr4tgw-qrJNOgp22vXvw-8",
+          "target": "Pr4tgw-qrJNOgp22vXvw-10"
+        },
+        {
+          "id": "Pr4tgw-qrJNOgp22vXvw-8",
+          "type": "node",
+          "parent": "1",
+          "label": "Kasir"
+        },
+        {
+          "id": "Pr4tgw-qrJNOgp22vXvw-14",
+          "type": "edge",
+          "parent": "1",
+          "source": "Pr4tgw-qrJNOgp22vXvw-10",
+          "target": "Pr4tgw-qrJNOgp22vXvw-13"
+        },
+        {
+          "id": "Pr4tgw-qrJNOgp22vXvw-10",
+          "type": "node",
+          "parent": "1",
+          "label": "Menerima Orderan"
+        },
+        {
+          "id": "Pr4tgw-qrJNOgp22vXvw-16",
+          "type": "edge",
+          "parent": "1",
+          "source": "Pr4tgw-qrJNOgp22vXvw-13",
+          "target": "Pr4tgw-qrJNOgp22vXvw-15"
+        },
+        {
+          "id": "Pr4tgw-qrJNOgp22vXvw-13",
+          "type": "node",
+          "parent": "1",
+          "label": "Menambahkan Poin di akun Pembeli +1\n\n(jumlah poin bergantung dengan order)",
+          "html": "Menambahkan Poin di akun Pembeli +1<br><br>(jumlah poin bergantung dengan order)"
+        },
+        {
+          "id": "Pr4tgw-qrJNOgp22vXvw-15",
+          "type": "node",
+          "parent": "1",
+          "label": "Mencetak invoice"
+        },
+        {
+          "id": "Pr4tgw-qrJNOgp22vXvw-17",
+          "type": "node",
+          "parent": "1",
+          "label": "ALUR 1 Penukaran Poin",
+          "html": "<b><font style=\"font-size: 17px;\">ALUR 1 Penukaran Poin</font></b><div><b><font style=\"font-size: 17px;\"><br></font></b></div>"
+        },
+        {
+          "id": "Pr4tgw-qrJNOgp22vXvw-22",
+          "type": "edge",
+          "parent": "1",
+          "source": "Pr4tgw-qrJNOgp22vXvw-19",
+          "target": "Pr4tgw-qrJNOgp22vXvw-20"
+        },
+        {
+          "id": "Pr4tgw-qrJNOgp22vXvw-19",
+          "type": "node",
+          "parent": "1",
+          "label": "Pembeli"
+        },
+        {
+          "id": "Pr4tgw-qrJNOgp22vXvw-23",
+          "type": "edge",
+          "parent": "1",
+          "source": "Pr4tgw-qrJNOgp22vXvw-20",
+          "target": "Pr4tgw-qrJNOgp22vXvw-21"
+        },
+        {
+          "id": "Pr4tgw-qrJNOgp22vXvw-20",
+          "type": "node",
+          "parent": "1",
+          "label": "Memiliki 6 poin"
+        },
+        {
+          "id": "Pr4tgw-qrJNOgp22vXvw-26",
+          "type": "edge",
+          "parent": "1",
+          "source": "Pr4tgw-qrJNOgp22vXvw-21",
+          "target": "Pr4tgw-qrJNOgp22vXvw-25"
+        },
+        {
+          "id": "Pr4tgw-qrJNOgp22vXvw-21",
+          "type": "node",
+          "parent": "1",
+          "label": "Melakukan penukaran poin di kasir, dengan menyebutkan username akun"
+        },
+        {
+          "id": "Pr4tgw-qrJNOgp22vXvw-27",
+          "type": "edge",
+          "parent": "1",
+          "source": "Pr4tgw-qrJNOgp22vXvw-24",
+          "target": "Pr4tgw-qrJNOgp22vXvw-25"
+        },
+        {
+          "id": "Pr4tgw-qrJNOgp22vXvw-24",
+          "type": "node",
+          "parent": "1",
+          "label": "Kasir",
+          "html": "Kasir<div><br></div>"
+        },
+        {
+          "id": "Pr4tgw-qrJNOgp22vXvw-29",
+          "type": "edge",
+          "parent": "1",
+          "source": "Pr4tgw-qrJNOgp22vXvw-25",
+          "target": "Pr4tgw-qrJNOgp22vXvw-28"
+        },
+        {
+          "id": "Pr4tgw-qrJNOgp22vXvw-25",
+          "type": "node",
+          "parent": "1",
+          "label": "Mencek jumlah poin di akun pembeli"
+        },
+        {
+          "id": "Pr4tgw-qrJNOgp22vXvw-31",
+          "type": "edge",
+          "parent": "1",
+          "source": "Pr4tgw-qrJNOgp22vXvw-28",
+          "target": "Pr4tgw-qrJNOgp22vXvw-30"
+        },
+        {
+          "id": "Pr4tgw-qrJNOgp22vXvw-28",
+          "type": "node",
+          "parent": "1",
+          "label": "Poin di akun pembeli direstart"
+        },
+        {
+          "id": "Pr4tgw-qrJNOgp22vXvw-30",
+          "type": "node",
+          "parent": "1",
+          "label": "Memberikan coffee gratis"
+        }
+      ]
+    }
+  ]
+}
