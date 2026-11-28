@@ -22,7 +22,8 @@ await cp(staticDir, webDir, {
 const adminHtml = (await readFile(path.join(staticDir, 'admin.html'), 'utf8'))
   .replaceAll('./assets/', '/assets/')
   .replace('src="/assets/admin.js"', 'src="/functions/v1/app/admin.js"');
-const adminScript = await readFile(path.join(staticDir, 'assets', 'admin.js'), 'utf8');
+const adminScript = (await readFile(path.join(staticDir, 'assets', 'admin.js'), 'utf8'))
+  .replace(/(from\s*["'])\.\//g, '$1/assets/');
 
 await writeFile(path.join(functionsDir, 'admin-assets.ts'), `export const adminPage = ${JSON.stringify(adminHtml)};\nexport const adminScript = ${JSON.stringify(adminScript)};\n`);
 console.log('Qoder Sites output ready in site-dist/web with protected admin assets in functions/.');

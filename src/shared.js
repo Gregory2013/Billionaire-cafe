@@ -1,7 +1,8 @@
 export const STORAGE_KEY = 'billionaire-loyalty-v3';
 export const SESSION_KEY = 'billionaire-loyalty-session-v3';
-export const ADMIN_API_BASE = import.meta.env.VITE_ADMIN_API_BASE || '/api';
-export const ADMIN_PAGE_PATH = import.meta.env.VITE_ADMIN_PAGE_PATH || '/admin.html';
+const environment = import.meta.env || {};
+export const ADMIN_API_BASE = environment.VITE_ADMIN_API_BASE || '/api';
+export const ADMIN_PAGE_PATH = environment.VITE_ADMIN_PAGE_PATH || '/admin.html';
 
 const iconPaths = {
   crown: '<path d="M3 7.5 7.5 11 12 4l4.5 7L21 7.5 18.5 19h-13L3 7.5Z"/><path d="M5.5 15.5h13"/>',
