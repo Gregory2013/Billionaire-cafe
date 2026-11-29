@@ -1,71 +1,71 @@
 <!doctype html>
-<html lang="en">
+<html lang="id">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#f7f0e7" />
-    <meta name="description" content="Billionaire Café loyalty card — collect six coffee stamps and enjoy a coffee on us." />
-    <title>Billionaire Café · Loyalty</title>
+    <meta name="description" content="Kartu loyalitas Billionaire Café — kumpulkan sembilan stempel kopi dan nikmati satu kopi gratis dari kami." />
+    <title>Billionaire Café · Loyalitas</title>
     <link rel="stylesheet" href="./src/styles.css" />
   </head>
   <body>
     <section class="auth-screen" id="authApp" aria-labelledby="authTitle" hidden>
       <div class="auth-visual">
-        <img src="./assets/cafe-hero.jpg" alt="Billionaire Coffee" />
+        <img src="./assets/cafe-hero.jpg" alt="Kopi Billionaire" />
         <div class="auth-visual-overlay"></div>
-        <a class="brand auth-brand" href="#card"><span class="brand-mark" data-icon="crown"></span><span class="brand-copy"><strong>BILLIONAIRE</strong><small>CAFÉ & ROASTERY</small></span></a>
+        <a class="brand auth-brand" href="#card"><span class="brand-mark" data-icon="crown"></span><span class="brand-copy"><strong>BILLIONAIRE</strong><small>KAFE &amp; PENYANGRAIAN</small></span></a>
         <div class="auth-quote">
-          <p class="eyebrow">ONE CUP. A BETTER DAY.</p>
-          <h2>1% better<br />everyday.</h2>
-          <p>Your coffee ritual, made a little more rewarding.</p>
+          <p class="eyebrow">SATU SECANGKIR. HARI YANG LEBIH BAIK.</p>
+          <h2>1% lebih baik<br />setiap hari.</h2>
+          <p>Ritual kopi Anda, kini semakin berarti.</p>
         </div>
       </div>
       <div class="auth-panel">
-        <div class="auth-mobile-brand"><span class="brand-mark" data-icon="crown"></span><span><strong>BILLIONAIRE</strong><small>CAFÉ & ROASTERY</small></span></div>
+        <div class="auth-mobile-brand"><span class="brand-mark" data-icon="crown"></span><span><strong>BILLIONAIRE</strong><small>KAFE &amp; PENYANGRAIAN</small></span></div>
         <div class="auth-box">
-          <p class="eyebrow" id="authEyebrow">WELCOME TO BILLIONAIRE CAFÉ</p>
-          <h1 id="authTitle">Sign in to your account.</h1>
-          <p class="auth-subtitle" id="authSubtitle">View your loyalty card and keep every coffee counted.</p>
+          <p class="eyebrow" id="authEyebrow">SELAMAT DATANG DI BILLIONAIRE CAFÉ</p>
+          <h1 id="authTitle">Masuk ke akun Anda.</h1>
+          <p class="auth-subtitle" id="authSubtitle">Lihat kartu loyalitas Anda dan catat setiap kopi.</p>
 
           <div class="auth-error" id="authError" role="alert" hidden></div>
           <form id="signinForm" class="auth-form">
-            <div class="form-field"><label for="signinEmail">Email address</label><input id="signinEmail" name="email" type="email" placeholder="you@example.com" required autocomplete="email" /></div>
-            <div class="form-field"><label for="signinPassword">Password</label><input id="signinPassword" name="password" type="password" placeholder="Enter your password" required autocomplete="current-password" /></div>
-            <button class="button button-primary button-full" type="submit"><span>Sign in</span><span data-icon="arrowRight"></span></button>
+            <div class="form-field"><label for="signinEmail">Alamat email</label><input id="signinEmail" name="email" type="email" placeholder="anda@contoh.com" required autocomplete="email" /></div>
+            <div class="form-field"><label for="signinPassword">Kata sandi</label><input id="signinPassword" name="password" type="password" placeholder="Masukkan kata sandi Anda" required autocomplete="current-password" /></div>
+            <button class="button button-primary button-full" type="submit"><span>Masuk</span><span data-icon="arrowRight"></span></button>
           </form>
           <form id="registerForm" class="auth-form" hidden>
-            <div class="form-field"><label for="registerName">Full name</label><input id="registerName" name="name" placeholder="Your full name" required maxlength="60" autocomplete="name" /></div>
-            <div class="form-field"><label for="registerEmail">Email address</label><input id="registerEmail" name="email" type="email" placeholder="you@example.com" required autocomplete="email" /></div>
-            <div class="form-field"><label for="registerPassword">Password</label><input id="registerPassword" name="password" type="password" placeholder="At least 6 characters" required minlength="6" autocomplete="new-password" /></div>
-            <div class="form-field"><label for="registerConfirm">Confirm password</label><input id="registerConfirm" name="confirm" type="password" placeholder="Repeat your password" required minlength="6" autocomplete="new-password" /></div>
-            <button class="button button-primary button-full" type="submit"><span>Create account</span><span data-icon="arrowRight"></span></button>
+            <div class="form-field"><label for="registerName">Nama lengkap</label><input id="registerName" name="name" placeholder="Nama lengkap Anda" required maxlength="60" autocomplete="name" /></div>
+            <div class="form-field"><label for="registerEmail">Alamat email</label><input id="registerEmail" name="email" type="email" placeholder="anda@contoh.com" required autocomplete="email" /></div>
+            <div class="form-field"><label for="registerPassword">Kata sandi</label><input id="registerPassword" name="password" type="password" placeholder="Minimal 6 karakter" required minlength="6" autocomplete="new-password" /></div>
+            <div class="form-field"><label for="registerConfirm">Konfirmasi kata sandi</label><input id="registerConfirm" name="confirm" type="password" placeholder="Ulangi kata sandi Anda" required minlength="6" autocomplete="new-password" /></div>
+            <button class="button button-primary button-full" type="submit"><span>Buat akun</span><span data-icon="arrowRight"></span></button>
           </form>
-          <div class="auth-switch" id="authSwitch"><span>New to Billionaire Café?</span><button id="authModeButton">Create an account</button></div>
-          <p class="auth-footnote" id="authFootnote"><span data-icon="shield"></span> Local account authentication for this loyalty app.</p>
+          <div class="auth-switch" id="authSwitch"><span>Baru di Billionaire Café?</span><button id="authModeButton">Buat akun</button></div>
+          <p class="auth-footnote" id="authFootnote"><span data-icon="shield"></span> Autentikasi akun lokal untuk aplikasi loyalitas ini.</p>
         </div>
-        <button class="auth-back" id="authBackButton"><span data-icon="arrowLeft"></span> Back to the loyalty card</button>
+        <button class="auth-back" id="authBackButton"><span data-icon="arrowLeft"></span> Kembali ke kartu loyalitas</button>
       </div>
     </section>
 
     <div class="loyalty-page" id="customerApp" hidden>
       <header class="loyalty-header">
-        <a class="brand" href="#card"><span class="brand-mark" data-icon="crown"></span><span class="brand-copy"><strong>BILLIONAIRE</strong><small>CAFÉ & ROASTERY</small></span></a>
+        <a class="brand" href="#card"><span class="brand-mark" data-icon="crown"></span><span class="brand-copy"><strong>BILLIONAIRE</strong><small>KAFE &amp; PENYANGRAIAN</small></span></a>
         <div class="customer-actions" id="customerActions"></div>
       </header>
       <main class="loyalty-main">
         <div class="ribbon" aria-hidden="true"><span class="ribbon-loop ribbon-loop-left"></span><span class="ribbon-loop ribbon-loop-right"></span><span class="ribbon-knot"></span><span class="ribbon-tail ribbon-tail-left"></span><span class="ribbon-tail ribbon-tail-right"></span></div>
-        <div class="loyalty-intro"><p class="eyebrow">YOUR COFFEE RITUAL, REWARDED</p><h1>Good things add up.</h1><p>One coffee at a time. One point at a time.</p></div>
-        <article class="loyalty-card" aria-label="Billionaire Café loyalty card">
+        <div class="loyalty-intro"><p class="eyebrow">RITUAL KOPI ANDA, DIAPRESIASI</p><h1>Hal baik terus bertambah.</h1><p>Satu kopi dalam satu waktu. Satu poin dalam satu waktu.</p></div>
+        <article class="loyalty-card" aria-label="Kartu loyalitas Billionaire Café">
           <div class="card-bubbles" aria-hidden="true"></div>
-          <div class="loyalty-card-top"><div><p>BILLIONAIRE CAFÉ</p><h2>Loyalty Card</h2></div><span class="card-tier" id="customerTier">MEMBER</span></div>
-          <div class="loyalty-member"><div><strong id="customerName">Loyalty member</strong><span>@<span id="customerUsername">member</span></span></div><span class="member-since">MEMBER SINCE<br /><strong id="customerMemberSince">2026</strong></span></div>
-          <div class="stamp-grid" id="customerStampGrid" aria-label="Coffee stamps"></div>
-          <div class="loyalty-card-bottom"><div class="reward-progress"><div><span id="customerPointsText">0 of 6 stamps</span><strong id="customerRewardTitle">6 more coffees to go</strong></div><div class="progress-track"><span id="customerProgress"></span></div></div><div class="card-number"><span>THE SIXTH CUP IS ON US</span><strong id="customerCardNumber">BC-MEMBER</strong></div></div>
+          <div class="loyalty-card-top"><div><p>BILLIONAIRE CAFÉ</p><h2>Kartu Loyalitas</h2></div><span class="card-tier" id="customerTier">ANGGOTA</span></div>
+          <div class="loyalty-member"><div><strong id="customerName">Anggota loyalitas</strong><span>@<span id="customerUsername">anggota</span></span></div><span class="member-since">ANGGOTA SEJAK<br /><strong id="customerMemberSince">2026</strong></span></div>
+          <div class="stamp-grid" id="customerStampGrid" aria-label="Stempel kopi"></div>
+          <div class="loyalty-card-bottom"><div class="reward-progress"><div><span id="customerPointsText">0 dari 9 stempel</span><strong id="customerRewardTitle">9 kopi lagi</strong></div><div class="progress-track"><span id="customerProgress"></span></div></div><div class="card-number"><span>SECANGKIR KESEMBILAN GRATIS DARI KAMI</span><strong id="customerCardNumber">BC-ANGGOTA</strong></div></div>
         </article>
-        <div class="quote-plaque">“1% better everyday”</div>
-        <p class="loyalty-note" id="customerRewardCopy">Collect six coffee stamps and redeem your complimentary Billionaire Coffee at the counter.</p>
+        <div class="quote-plaque">“1% lebih baik setiap hari.”</div>
+        <p class="loyalty-note" id="customerRewardCopy">Kumpulkan sembilan stempel kopi dan tukarkan Billionaire Coffee gratis Anda di kasir.</p>
       </main>
-      <footer class="loyalty-footer"><span>COFFEE · MILK · HONEY</span><span>Made for your everyday ritual.</span></footer>
+      <footer class="loyalty-footer"><blockquote>“Mustahil adalah kata yang hanya dapat ditemukan dalam kamus orang bodoh.”<cite>— Napoleon Bonaparte</cite></blockquote></footer>
     </div>
 
     <div class="toast-region" id="toastRegion" aria-live="polite"></div>

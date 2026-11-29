@@ -1,4 +1,4 @@
-import { $, $$, icon, hydrateIcons, escapeHTML, initials, stampGrid, state, saveState, memberById, showToast, SESSION_KEY, ADMIN_API_BASE, ADMIN_PAGE_PATH } from './shared.js';
+import { $, $$, icon, hydrateIcons, escapeHTML, initials, stampGrid, state, saveState, memberById, showToast, SESSION_KEY, ADMIN_API_BASE, ADMIN_PAGE_PATH, STAMPS_REQUIRED } from './shared.js';
 
 const ADMIN_EMAIL = 'Evans.siagian67@gmail.com';
 const isGitHubPages = window.location.hostname.endsWith('github.io');
@@ -49,13 +49,13 @@ function renderAuth() {
   $('#registerForm').hidden = !registering;
   $('#signinEmail').readOnly = authRole === 'admin';
   $('#signinEmail').value = authRole === 'admin' ? ADMIN_EMAIL : '';
-  $('#authTitle').textContent = registering ? 'Create your account.' : authRole === 'admin' ? 'Welcome back, admin.' : 'Sign in to your account.';
-  $('#authSubtitle').textContent = registering ? 'Join the loyalty program and start collecting coffee stamps.' : authRole === 'admin' ? 'Sign in with the private administrator account.' : 'View your loyalty card and keep every coffee counted.';
-  $('#authEyebrow').textContent = authRole === 'admin' ? 'BILLIONAIRE CAFÉ OPERATIONS' : registering ? 'JOIN THE BILLIONAIRE COMMUNITY' : 'WELCOME TO BILLIONAIRE CAFÉ';
+  $('#authTitle').textContent = registering ? 'Buat akun Anda.' : authRole === 'admin' ? 'Selamat datang kembali, admin.' : 'Masuk ke akun Anda.';
+  $('#authSubtitle').textContent = registering ? 'Bergabunglah dengan program loyalitas dan mulai kumpulkan stempel kopi.' : authRole === 'admin' ? 'Masuk dengan akun administrator privat.' : 'Lihat kartu loyalitas Anda dan catat setiap kopi.';
+  $('#authEyebrow').textContent = authRole === 'admin' ? 'OPERASIONAL BILLIONAIRE CAFÉ' : registering ? 'BERGABUNG DENGAN KOMUNITAS BILLIONAIRE' : 'SELAMAT DATANG DI BILLIONAIRE CAFÉ';
   $('#authSwitch').hidden = authRole === 'admin';
-  $('#authSwitch span').textContent = registering ? 'Already have an account?' : 'New to Billionaire Café?';
-  $('#authModeButton').textContent = registering ? 'Sign in instead' : 'Create an account';
-  $('#authFootnote').innerHTML = `${icon('shield')}${authRole === 'admin' ? 'Private server-verified administrator access.' : 'Customer accounts are stored locally in this browser.'}`;
+  $('#authSwitch span').textContent = registering ? 'Sudah punya akun?' : 'Baru di Billionaire Café?';
+  $('#authModeButton').textContent = registering ? 'Masuk saja' : 'Buat akun';
+  $('#authFootnote').innerHTML = `${icon('shield')}${authRole === 'admin' ? 'Akses administrator privat yang diverifikasi server.' : 'Akun pelanggan disimpan secara lokal di browser ini.'}`;
   $('#authError').hidden = true;
 }
 
@@ -73,7 +73,7 @@ function showAuth(role = 'customer') {
 }
 
 function renderCustomerActions(member) {
-  $('#customerActions').innerHTML = `<span class="customer-points-link">${icon('star')}${member.points} ${member.points === 1 ? 'point' : 'points'}</span><div class="customer-account"><span class="avatar" style="background:${member.color}">${escapeHTML(member.initials)}</span><span class="customer-account-copy"><strong>${escapeHTML(currentUser.name.split(' ')[0])}</strong><small>Loyalty member</small></span></div><button class="customer-signout" id="customerSignOutButton">Sign out</button>`;
+  $('#customerActions').innerHTML = `<span class="customer-points-link">${icon('star')}${member.points} poin</span><div class="customer-account"><span class="avatar" style="background:${member.color}">${escapeHTML(member.initials)}</span><span class="customer-account-copy"><strong>${escapeHTML(currentUser.name.split(' ')[0])}</strong><small>Anggota loyalitas</small></span></div><button class="customer-signout" id="customerSignOutButton">Keluar</button>`;
 }
 
 function renderCustomer() {
@@ -90,17 +90,17 @@ function renderCustomer() {
   renderCustomerActions(member);
   $('#customerName').textContent = member.name;
   $('#customerUsername').textContent = member.username;
-  $('#customerMemberSince').textContent = member.joined.split(', ').pop();
-  $('#customerTier').textContent = member.points >= 6 ? 'REWARD READY' : 'MEMBER';
+  $('#customerMemberSince').textContent = member.joined.match(/\d{4}$/)?.[0] || member.joined;
+  $('#customerTier').textContent = member.points >= STAMPS_REQUIRED ? 'HADIAH SIAP' : 'ANGGOTA';
   $('#customerStampGrid').innerHTML = stampGrid(member.points);
-  $('#customerPointsText').textContent = `${Math.min(member.points, 6)} of 6 stamps`;
+  $('#customerPointsText').textContent = `${Math.min(member.points, STAMPS_REQUIRED)} dari ${STAMPS_REQUIRED} stempel`;
   $('#customerCardNumber').textContent = `BC-${member.id.toUpperCase()}`;
-  const remaining = Math.max(0, 6 - member.points);
-  $('#customerRewardTitle').textContent = remaining ? `${remaining} more ${remaining === 1 ? 'coffee' : 'coffees'} to go` : 'Your free coffee is ready';
+  const remaining = Math.max(0, STAMPS_REQUIRED - member.points);
+  $('#customerRewardTitle').textContent = remaining ? `${remaining} kopi lagi` : 'Kopi gratis Anda sudah siap';
   $('#customerRewardCopy').textContent = remaining
-    ? `Collect ${remaining} more ${remaining === 1 ? 'coffee stamp' : 'coffee stamps'} and redeem your complimentary Billionaire Coffee at the counter.`
-    : 'You have completed your card. Show this screen at the counter to enjoy a complimentary Billionaire Coffee.';
-  $('#customerProgress').style.width = `${Math.min(100, (member.points / 6) * 100)}%`;
+    ? `Kumpulkan ${remaining} stempel kopi lagi dan tukarkan Billionaire Coffee gratis Anda di kasir.`
+    : 'Kartu Anda sudah lengkap. Tunjukkan layar ini di kasir untuk menikmati Billionaire Coffee gratis.';
+  $('#customerProgress').style.width = `${Math.min(100, (member.points / STAMPS_REQUIRED) * 100)}%`;
   history.replaceState(null, '', '#card');
   hydrateIcons($('#customerApp'));
 }
@@ -119,12 +119,12 @@ async function signInAdmin(email, password) {
       body: JSON.stringify({ email, password })
     });
   } catch {
-    $('#authError').textContent = 'Unable to reach the sign-in server. Please try again.';
+    $('#authError').textContent = 'Tidak dapat menghubungi server masuk. Silakan coba lagi.';
     $('#authError').hidden = false;
     return;
   }
   if (!response.ok) {
-    $('#authError').textContent = 'The email or password is incorrect. Please try again.';
+    $('#authError').textContent = 'Email atau kata sandi salah. Silakan coba lagi.';
     $('#authError').hidden = false;
     return;
   }
@@ -142,12 +142,12 @@ async function signIn(form) {
   const user = state.users.find(item => item.email.toLowerCase() === email && item.role === 'customer');
   const valid = user && await hashPassword(password, user.salt) === user.hash;
   if (!valid) {
-    $('#authError').textContent = 'The email or password is incorrect. Please try again.';
+    $('#authError').textContent = 'Email atau kata sandi salah. Silakan coba lagi.';
     $('#authError').hidden = false;
     return;
   }
   setSession(user);
-  showToast(`Welcome back, ${user.name.split(' ')[0]}.`);
+  showToast(`Selamat datang kembali, ${user.name.split(' ')[0]}.`);
   renderCustomer();
 }
 
@@ -158,16 +158,16 @@ async function registerCustomer(form) {
   const password = String(data.get('password') || '');
   const confirm = String(data.get('confirm') || '');
   if (password !== confirm) {
-    $('#authError').textContent = 'Your passwords do not match.';
+    $('#authError').textContent = 'Kata sandi Anda tidak cocok.';
     $('#authError').hidden = false;
     return;
   }
   if (state.users.some(user => user.email.toLowerCase() === email)) {
-    $('#authError').textContent = 'An account with this email already exists.';
+    $('#authError').textContent = 'Akun dengan email ini sudah ada.';
     $('#authError').hidden = false;
     return;
   }
-  const baseUsername = email.split('@')[0].replace(/[^a-z0-9]+/g, '.').replace(/^\.|\.$/g, '') || 'member';
+  const baseUsername = email.split('@')[0].replace(/[^a-z0-9]+/g, '.').replace(/^\.|\.$/g, '') || 'anggota';
   let username = baseUsername;
   let suffix = 2;
   while (state.members.some(member => member.username === username)) username = `${baseUsername}.${suffix++}`;
@@ -178,7 +178,7 @@ async function registerCustomer(form) {
     username,
     initials: initials(name),
     points: 0,
-    joined: new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }),
+    joined: new Date().toLocaleDateString('id-ID', { month: 'short', day: 'numeric', year: 'numeric' }),
     color: '#e5c49d'
   };
   const user = { id: `customer-${Date.now()}`, name, email, role: 'customer', memberId: member.id, salt, hash: await hashPassword(password, salt) };
@@ -188,14 +188,14 @@ async function registerCustomer(form) {
   saveState();
   setSession(user);
   form.reset();
-  showToast('Your loyalty account is ready.');
+  showToast('Akun loyalitas Anda sudah siap.');
   renderCustomer();
 }
 
 function signOut() {
   clearSession();
   showAuth('customer');
-  showToast('You have been signed out.');
+  showToast('Anda telah keluar.');
 }
 
 function bindEvents() {

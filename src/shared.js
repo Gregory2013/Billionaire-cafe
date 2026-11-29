@@ -1,5 +1,6 @@
 export const STORAGE_KEY = 'billionaire-loyalty-v3';
 export const SESSION_KEY = 'billionaire-loyalty-session-v3';
+export const STAMPS_REQUIRED = 9;
 const environment = import.meta.env || {};
 export const ADMIN_API_BASE = environment.VITE_ADMIN_API_BASE || '/api';
 export const ADMIN_PAGE_PATH = environment.VITE_ADMIN_PAGE_PATH || './admin.html';
@@ -80,7 +81,7 @@ export function memberById(id) {
 }
 
 export function stampGrid(points) {
-  return Array.from({ length: 6 }, (_, index) => `<span class="stamp ${index < Math.min(points, 6) ? 'filled' : ''}" aria-label="${index < Math.min(points, 6) ? 'Collected' : 'Empty'} coffee stamp ${index + 1}">${icon('coffee')}</span>`).join('');
+  return Array.from({ length: STAMPS_REQUIRED }, (_, index) => `<span class="stamp ${index < Math.min(points, STAMPS_REQUIRED) ? 'filled' : ''}" aria-label="Stempel kopi ${index + 1} ${index < Math.min(points, STAMPS_REQUIRED) ? 'terkumpul' : 'kosong'}">${icon('coffee')}</span>`).join('');
 }
 
 export function showToast(message) {
